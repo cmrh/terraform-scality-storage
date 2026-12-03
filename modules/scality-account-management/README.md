@@ -68,8 +68,6 @@ module "ci_account" {
     purpose = "ci-pipeline"
     owner   = "platform-team"
   }
-
-  external_account_id = "100000000001"   # becomes the account ID: 12 digits
 }
 ```
 
@@ -110,7 +108,7 @@ resource "scality_bucket" "acme_data" {
 | `account_email` | string | (required) | Account email. Forces replacement. | both |
 | `console_login` | bool | `true` | `true` → `scality_console_account`; `false` → `scality_account`. | both |
 | `account_quota` | number | `null` | Max bytes; `null` leaves it unset; `0` sets no limit. Forces replacement. | both |
-| `external_account_id` | string | `null` | Account ID to use instead of a generated one, as a 12-digit number. Forces replacement. | only `console_login = false` |
+| `external_account_id` | string | `null` | Fixed account ID (12 digits) instead of a generated one. Set it only when policies or other systems need a known account ID ahead of time. Changing it replaces the account. | only `console_login = false` |
 | `account_attributes` | map(string) | `{}` | Custom key-value metadata. Max 10 entries. | only `console_login = false` |
 | `account_credentials` | object({ access_key, secret_key }) (sensitive) | `null` | Existing key of an adopted account. The module creates its own key from it; keep this key valid and the input set. | only `console_login = false` |
 

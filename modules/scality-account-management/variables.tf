@@ -23,7 +23,7 @@ variable "account_quota" {
 variable "external_account_id" {
   type        = string
   default     = null
-  description = "Account ID to use instead of a generated one, as a 12-digit number. Only effective when console_login = false (scality_console_account does not accept this field). Forces replacement if changed."
+  description = "Fixed account ID (12 digits) instead of a generated one. Set it only when policies or other systems need a known account ID ahead of time. Only effective when console_login = false (scality_console_account does not accept this field). Changing it replaces the account."
 }
 
 variable "account_attributes" {

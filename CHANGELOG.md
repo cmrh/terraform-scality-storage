@@ -6,6 +6,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- `scality-account-management` docs: `external_account_id` explains when to
+  set it and is no longer in the headless example. (#106)
+
 ## [2.0.0] - 2026-11-06
 
 A major release: module paths, example paths and inputs that said "ring"
